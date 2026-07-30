@@ -1,44 +1,76 @@
 # Licensing
 
-EZ-Kea is open-core. The source is MIT licensed; the application enforces a
-free-tier limit. This page describes exactly what that means so there are no
-surprises after you've deployed it.
+EZ-Kea is source-available under
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0):
+free for noncommercial use, with commercial use requiring a paid license. This
+page describes exactly what that means so there are no surprises after you've
+deployed it.
 
-## Free tier
+The short version: **every feature is free and unlimited for noncommercial
+use, and licensing never blocks anything.** If EZ-Kea runs DHCP for a
+business, you need a commercial license.
 
-Every feature is available, with no time limit, up to **100 active DHCP
-leases**. Nothing is gated by feature — HA, IPv6, 2FA, reservations, and the
-rest are all in the free tier.
+## Free for noncommercial use
 
-"Active" means leases in the DHCPv4 lease file whose expiry is in the future.
-The count is read from disk, not cached, and DHCPv6 leases don't count toward
-it.
+Every feature, no limits, no time bomb. There is **no lease ceiling, no
+feature gating, and no trial period**. HA, IPv6, 2FA, reservations, and the
+rest are all simply included.
 
-## What happens past 100 leases
+Noncommercial use covers:
 
-1. **A banner appears** and a 7-day grace period starts, counted from the first
-   time the limit was exceeded.
-2. **During the grace period**, everything keeps working normally.
-3. **After 7 days without a license**, configuration changes are blocked.
+- Homelabs and personal networks
+- Hobby projects, learning, and experimentation
+- Charitable organizations, educational institutions, public research
+  organizations, public safety and health organizations, environmental
+  protection organizations, and government institutions — regardless of how
+  they're funded
 
-When blocked:
+That last group is the license's own wording, not a concession bolted on top.
+Read the [LICENSE](https://github.com/fenleytech/ez-kea/blob/main/LICENSE) for
+the authoritative terms; this page is orientation, not a substitute for it.
 
-- **Kea keeps serving DHCP.** EZ-Kea never stops or reconfigures your DHCP
-  server as a licensing action. Your network is unaffected.
-- **Existing configuration stays readable.** Every page still loads; you can
-  view subnets, leases, logs, and reservations.
-- **Writes are refused** — anything that creates, modifies, or deletes
-  configuration. API requests get HTTP 402; browser requests get an error
-  message and a redirect.
+## When you need a commercial license
 
-Entering a valid license key clears the grace period immediately.
+If EZ-Kea manages DHCP in or for a business, or you're paid to operate it for
+someone else, that's commercial use and it needs a license. Company size
+doesn't matter — a solo consultant and a large enterprise are both commercial.
+
+Email **sales@ezkea.com**.
+
+If you're genuinely unsure which side of the line you're on, ask. Better to
+have the conversation than to guess.
+
+## Nothing is ever blocked
+
+This is worth stating plainly, because EZ-Kea's earlier licensing model worked
+differently and older write-ups may still describe it.
+
+EZ-Kea **never blocks, degrades, expires, or gates anything** based on
+licensing. There is no grace period, no write lock, and no lease limit. An
+unlicensed installation is fully functional indefinitely — including one that
+ought to be paying.
+
+That's deliberate. Any such check would run on your machine against source you
+can read and edit, so it would stop nobody who intended to bypass it, while
+risking locking a legitimate administrator out of their own DHCP configuration
+at the worst possible moment. Compliance rests on the license terms, where it
+belongs.
+
+What you do see when no commercial license is installed:
+
+- A quiet one-line note in the page footer.
+- Above 100 active leases, an additional informational banner — a rough
+  heuristic for "this install is probably not somebody's homelab". Nothing is
+  gated on that number; it only decides how loudly licensing gets mentioned.
+
+Both are reminders. Neither changes what EZ-Kea will do for you.
 
 ## Buying a license
 
-Email **sales@ezkea.com** with the number of active leases you need to cover.
+Email **sales@ezkea.com**. You'll get a license key to paste into the
+application.
 
-A license key encodes a licensee, an expiry date, and a maximum lease count
-(where zero means unlimited). Keys look like:
+A key encodes a licensee and an expiry date. Keys look like:
 
 ```
 EZK1.<base64url-payload>.<base64url-signature>
@@ -49,23 +81,25 @@ and there's no license server to be unavailable when you need it.
 
 ## Entering a key
 
-**Admin → Licensing**, paste the key, save. The page shows the licensee,
-expiry, days remaining, and lease allowance once it validates.
+**Admin → Licensing**, paste the key, save. The page then shows the licensee,
+expiry date, and days remaining. Only admin accounts can reach this page.
 
-Only admin accounts can reach this page.
+## Expired keys
 
-## Expired or exceeded licenses
+An expired key is treated as no key: the footer note comes back, and nothing
+stops working. Renewing is a billing conversation, not an outage.
 
-- **Expired key** — treated as unlicensed; free-tier rules apply again.
-- **Valid key, but more active leases than it allows** — writes are blocked
-  immediately, with a message naming the licensed maximum. There's no second
-  grace period in this case, since a licensed deployment outgrowing its key is
-  a billing conversation rather than a surprise.
+## Source and redistribution
 
-## Source licensing
+The source is published under PolyForm Noncommercial 1.0.0 — see
+[LICENSE](https://github.com/fenleytech/ez-kea/blob/main/LICENSE). You may
+read it, modify it, and redistribute it for any noncommercial purpose, and you
+must pass the license terms along with any copy you distribute.
 
-The repository is MIT licensed — see
-[LICENSE](https://github.com/fenleytech/ez-kea/blob/main/LICENSE). The MIT
-grant applies to the source as published. The lease limit is a property of the
-application as shipped, and we ask that you buy a license if you're running
-EZ-Kea past the free tier in production.
+Note that this is **not** an OSI-approved open-source license, and EZ-Kea
+shouldn't be described as open source. It's source-available: you get the code
+and the right to use and change it, with commercial use reserved.
+
+Pull requests aren't being accepted, since merged code would need a separate
+licensing arrangement with each contributor. Bug reports and feature requests
+via [Issues](https://github.com/fenleytech/ez-kea/issues) are very welcome.

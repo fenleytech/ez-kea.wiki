@@ -19,3 +19,6 @@
 [Repository](https://github.com/fenleytech/ez-kea) ·
 [Live demo](https://demo.ezkea.com) ·
 [Issues](https://github.com/fenleytech/ez-kea/issues)
+
+Free for noncommercial use ·
+[commercial licensing](Licensing)

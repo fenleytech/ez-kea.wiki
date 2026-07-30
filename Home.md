@@ -14,7 +14,7 @@ everything past that point.
 - **[Security Hardening](Security-Hardening)** — what to do before exposing it
 - **[High Availability](High-Availability)** — configuring Kea's HA hook
 - **[Testbed](Testbed)** — containerized Kea for end-to-end testing
-- **[Licensing](Licensing)** — free tier, grace period, and license keys
+- **[Licensing](Licensing)** — what's free, when you need to pay, and license keys
 
 ## Quick answers
 
@@ -32,6 +32,12 @@ via `docker exec` — see [Installation](Installation).
 Edits are written to the config file; nothing takes effect until you apply
 them. You can back up, restore, and syntax-check from the UI before applying.
 
+**Is it free?**
+Free and unlimited for noncommercial use — homelabs, personal networks, hobby
+projects, and use by charities, schools, and government bodies. Commercial use
+requires a paid license (sales@ezkea.com). See [Licensing](Licensing).
+
 **What happens at 100 leases?**
-See [Licensing](Licensing). Short version: a banner, then a 7-day grace period,
-then configuration edits are blocked. Kea itself keeps serving DHCP throughout.
+Nothing, functionally. An unlicensed install past 100 active leases shows an
+informational banner, and that's the whole of it — licensing never blocks,
+degrades, or expires anything in EZ-Kea. See [Licensing](Licensing).
