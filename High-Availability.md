@@ -66,18 +66,26 @@ a form with any error saves nothing at all rather than a partially-valid config.
 
 ## Live status
 
-The HA page polls each daemon's UNIX control socket for `ha-heartbeat`, so
-what you see is the running daemon's own view of the world — not a re-read of
-the config file on disk.
+**Check Live Status** sends a single `ha-heartbeat` over the daemon's UNIX
+control socket, so what you see is the running daemon's own view of the world —
+not a re-read of the config file on disk. It runs when you press the button;
+EZ-Kea does not poll in the background.
 
-This requires a `control-socket` to be configured in your Kea config and
-readable by the EZ-Kea service account. If the socket is missing or
-unreachable, the status panel says so rather than reporting a healthy state it
-can't verify.
+This requires a control socket to be configured in your Kea config and readable
+by the EZ-Kea service account — `control-socket` on Kea 2.x, or the
+`control-sockets` list on 3.0 and later. Either spelling is accepted. If the
+socket is missing or unreachable, the status panel says so rather than
+reporting a healthy state it can't verify.
 
-For safety, the control channel is restricted to an allowlist of two read-only
-commands (`ha-heartbeat` and `status-get`). There's no path through EZ-Kea to
-send arbitrary commands to your DHCP daemons.
+For safety, the control channel is restricted to a three-command allowlist:
+`ha-heartbeat` and `status-get`, which only read state, plus `config-reload`,
+which is how EZ-Kea applies changes on installs with no `keactrl` (Kea 3.x from
+ISC's packages). There's no path through EZ-Kea to send arbitrary commands to
+your DHCP daemons.
+
+Note that EZ-Kea reads HA status and writes HA configuration. It does not drive
+failover — there is no way to trigger maintenance mode, move scopes, or force a
+resync from the UI.
 
 ## Disabling HA
 

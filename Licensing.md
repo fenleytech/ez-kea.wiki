@@ -35,10 +35,36 @@ If EZ-Kea manages DHCP in or for a business, or you're paid to operate it for
 someone else, that's commercial use and it needs a license. Company size
 doesn't matter — a solo consultant and a large enterprise are both commercial.
 
-Email **sales@ezkea.com**.
-
 If you're genuinely unsure which side of the line you're on, ask. Better to
 have the conversation than to guess.
+
+## Pricing
+
+| | |
+| --- | --- |
+| **Noncommercial** | Free, unlimited, no time limit. Nothing to buy or register. |
+| **Commercial, single deployment** | **$500 USD / year.** Everything included. |
+| **Multiple deployments** | Volume licensing — [contact us](mailto:sales@ezkea.com) for a quote. |
+
+A **single deployment** is one production EZ-Kea installation, in one
+environment, operated by one organization. If you run more than one — ISPs,
+MSPs, enterprises, and multi-site operators usually do — that's volume
+licensing, priced on how many production deployments you run rather than off a
+list price. Email **sales@ezkea.com** with the number and you'll get a quote.
+
+### Try it at work first
+
+A **free 30-day commercial evaluation** key is available on request, no card
+and no questions. It's the same build you'd buy — the evaluation only decides
+whether you buy it. Email **sales@ezkea.com**.
+
+### Paying
+
+Card payment is at [ezkea.com](https://ezkea.com/#pricing), which renews
+annually and can be cancelled at any time from the
+[customer portal](https://billing.stripe.com/p/login/eVq14h4kTdbWh19cV1dUY00).
+If you need an invoice or a purchase order instead, email
+**sales@ezkea.com** — that works for a single deployment too.
 
 ## Nothing is ever blocked
 
@@ -65,12 +91,11 @@ What you do see when no commercial license is installed:
 
 Both are reminders. Neither changes what EZ-Kea will do for you.
 
-## Buying a license
+## License keys
 
-Email **sales@ezkea.com**. You'll get a license key to paste into the
-application.
-
-A key encodes a licensee and an expiry date. Keys look like:
+A key encodes a licensee and an expiry date — nothing else. There is no lease
+allowance, no feature list, and no deployment count encoded in it. Keys look
+like:
 
 ```
 EZK1.<base64url-payload>.<base64url-signature>

@@ -15,7 +15,7 @@ EZ-Kea reads settings from three places. Later entries override earlier ones:
 | `SECRET_KEY` | `dev` | Signs sessions and CSRF tokens. **Must** be set before binding off-loopback; EZ-Kea refuses to start otherwise. |
 | `DATABASE_URL` | `sqlite:///./data/ez-kea.db` | Users, 2FA secrets, license key, SMTP settings. |
 | `SETTINGS_FILE` | `./data/ez-kea-settings.json` | Where UI-saved Kea paths persist. |
-| `BACKUP_DIR` | `./data/backups/` | Config backups created from the UI. |
+| `BACKUP_DIR` | `./data/backups/` | Kea config backups. Written before **every** config change, not just from the Backup button; a write is refused if its backup fails. Pruned to the 100 most recent per config. |
 
 ## DHCPv4
 

@@ -1,6 +1,12 @@
 # EZ-Kea
 
-A zero-config web interface for ISC Kea DHCP.
+A web UI for ISC Kea DHCP — so you can stop editing Kea JSON by hand.
+
+Install it next to Kea; it finds the config your daemons are actually running
+and lets you manage subnets, pools, reservations, prefix delegation, DHCP
+options and the HA hook through forms. It also indexes your Kea logs so you can
+answer "who had this address three weeks ago" without grepping gzipped
+archives.
 
 If you're just getting started, the [README](https://github.com/fenleytech/ez-kea)
 covers installing and running it in about a minute. These pages cover
@@ -35,7 +41,9 @@ them. You can back up, restore, and syntax-check from the UI before applying.
 **Is it free?**
 Free and unlimited for noncommercial use — homelabs, personal networks, hobby
 projects, and use by charities, schools, and government bodies. Commercial use
-requires a paid license (sales@ezkea.com). See [Licensing](Licensing).
+requires a commercial license: **$500/year per production deployment**, with
+volume pricing for multiple deployments and a free 30-day evaluation. See
+[Licensing](Licensing).
 
 **What happens at 100 leases?**
 Nothing, functionally. An unlicensed install past 100 active leases shows an
