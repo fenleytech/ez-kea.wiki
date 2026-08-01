@@ -1,4 +1,4 @@
-# EZ-Kea
+# EZ-KEA
 
 A web UI for ISC Kea DHCP — so you can stop editing Kea JSON by hand.
 
@@ -15,7 +15,7 @@ everything past that point.
 ## Guides
 
 - **[Installation](Installation)** — systemd, reverse proxies, and Docker-based Kea
-- **[Deployment Scenarios](Deployment-Scenarios)** — how EZ-Kea decides between LIVE and DEMO mode
+- **[Deployment Scenarios](Deployment-Scenarios)** — how EZ-KEA decides between LIVE and DEMO mode
 - **[Configuration Reference](Configuration-Reference)** — every environment variable and UI override
 - **[Security Hardening](Security-Hardening)** — what to do before exposing it
 - **[High Availability](High-Availability)** — configuring Kea's HA hook
@@ -24,12 +24,12 @@ everything past that point.
 
 ## Quick answers
 
-**Where does EZ-Kea store its own settings?**
+**Where does EZ-KEA store its own settings?**
 Kea daemon paths and commands go in `ez-kea-settings.json` inside your data
 directory. Users, 2FA secrets, the license key, and SMTP settings go in a
 SQLite database (`ez-kea.db`) alongside it.
 
-**Does EZ-Kea need to run on the same host as Kea?**
+**Does EZ-KEA need to run on the same host as Kea?**
 Yes, for auto-discovery and reloads. It reads `/proc` to find running daemons
 and edits config files on local disk. A Docker-based Kea on the same host works
 via `docker exec` — see [Installation](Installation).
@@ -48,4 +48,4 @@ volume pricing for multiple deployments and a free 30-day evaluation. See
 **What happens at 100 leases?**
 Nothing, functionally. An unlicensed install past 100 active leases shows an
 informational banner, and that's the whole of it — licensing never blocks,
-degrades, or expires anything in EZ-Kea. See [Licensing](Licensing).
+degrades, or expires anything in EZ-KEA. See [Licensing](Licensing).

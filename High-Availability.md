@@ -1,6 +1,6 @@
 # High Availability
 
-EZ-Kea configures ISC Kea's High Availability hook (`libdhcp_ha.so`), which
+EZ-KEA configures ISC Kea's High Availability hook (`libdhcp_ha.so`), which
 lets two or three Kea servers share lease state over HTTP and fail over
 automatically. See the Kea ARM's "High Availability" chapter for the underlying
 behaviour.
@@ -8,7 +8,7 @@ behaviour.
 Find it under **HA** in the navbar. DHCPv4 and DHCPv6 are configured
 separately on the same page.
 
-## What EZ-Kea does and doesn't manage
+## What EZ-KEA does and doesn't manage
 
 **Manages:** the hook's entry in your config's `hooks-libraries[]` list and
 everything inside its `high-availability` parameters block — mode, this
@@ -17,7 +17,7 @@ left untouched.
 
 **Does not manage:** the **Kea Control Agent**. HA peers talk to each other
 over HTTP through each server's Control Agent, which is a separate daemon with
-its own config file, outside EZ-Kea's scope. The peer URLs you enter here must
+its own config file, outside EZ-KEA's scope. The peer URLs you enter here must
 match wherever each peer's Control Agent is actually listening. If HA doesn't
 come up, that mismatch is the first thing to check.
 
@@ -30,7 +30,7 @@ Defaults to the Debian/Ubuntu ISC package location:
 ```
 
 RPM-based installs typically use `/usr/lib/kea/hooks/libdhcp_ha.so`. The path
-is an editable field rather than something EZ-Kea guesses, because getting it
+is an editable field rather than something EZ-KEA guesses, because getting it
 wrong means the hook silently fails to load. Confirm the file exists on each
 server before saving.
 
@@ -69,26 +69,26 @@ a form with any error saves nothing at all rather than a partially-valid config.
 **Check Live Status** sends a single `ha-heartbeat` over the daemon's UNIX
 control socket, so what you see is the running daemon's own view of the world —
 not a re-read of the config file on disk. It runs when you press the button;
-EZ-Kea does not poll in the background.
+EZ-KEA does not poll in the background.
 
 This requires a control socket to be configured in your Kea config and readable
-by the EZ-Kea service account — `control-socket` on Kea 2.x, or the
+by the EZ-KEA service account — `control-socket` on Kea 2.x, or the
 `control-sockets` list on 3.0 and later. Either spelling is accepted. If the
 socket is missing or unreachable, the status panel says so rather than
 reporting a healthy state it can't verify.
 
 For safety, the control channel is restricted to a three-command allowlist:
 `ha-heartbeat` and `status-get`, which only read state, plus `config-reload`,
-which is how EZ-Kea applies changes on installs with no `keactrl` (Kea 3.x from
-ISC's packages). There's no path through EZ-Kea to send arbitrary commands to
+which is how EZ-KEA applies changes on installs with no `keactrl` (Kea 3.x from
+ISC's packages). There's no path through EZ-KEA to send arbitrary commands to
 your DHCP daemons.
 
-Note that EZ-Kea reads HA status and writes HA configuration. It does not drive
+Note that EZ-KEA reads HA status and writes HA configuration. It does not drive
 failover — there is no way to trigger maintenance mode, move scopes, or force a
 resync from the UI.
 
 ## Disabling HA
 
-Un-tick **Enable HA** and save. EZ-Kea removes the hook entry from
+Un-tick **Enable HA** and save. EZ-KEA removes the hook entry from
 `hooks-libraries[]`, leaving your other hooks in place. As with any change,
 this only takes effect once you apply the configuration and reload.

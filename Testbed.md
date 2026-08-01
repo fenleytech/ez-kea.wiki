@@ -1,7 +1,7 @@
 # Testbed
 
 `testbed/` boots a containerized ISC Kea on two simulated VLANs and drives real
-DHCP transactions against it, so you can verify EZ-Kea's changes actually reach
+DHCP transactions against it, so you can verify EZ-KEA's changes actually reach
 a DHCP server — without touching your own network.
 
 Requires Docker with the Compose plugin.
@@ -15,7 +15,7 @@ docker compose -f testbed/docker-compose.yml up -d
 bash start_testbed.sh
 ```
 
-`start_testbed.sh` sources the committed `.env.testbed` and starts EZ-Kea
+`start_testbed.sh` sources the committed `.env.testbed` and starts EZ-KEA
 already pointed at the testbed. The Docker deployment fields under **Global
 Settings** come pre-populated, and "Apply Changes" reloads the containerized
 Kea over SIGHUP.
@@ -44,7 +44,7 @@ To test a specific reservation, change a client's MAC in
 
 ## Pointing your own instance at it
 
-Host paths — what EZ-Kea itself reads and writes:
+Host paths — what EZ-KEA itself reads and writes:
 
 ```bash
 DHCP_CONFIG_FILE=./testbed/data/etc/kea/kea-dhcp4.conf

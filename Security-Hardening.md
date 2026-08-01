@@ -1,6 +1,6 @@
 # Security Hardening
 
-EZ-Kea edits the configuration of a DHCP server. Anyone who can log in can
+EZ-KEA edits the configuration of a DHCP server. Anyone who can log in can
 change what addresses your network hands out, where clients point their DNS,
 and which devices get reserved addresses. Treat access to it the way you'd
 treat access to the DHCP server itself.
@@ -13,7 +13,7 @@ treat access to the DHCP server itself.
 SECRET_KEY="$(python3 -c 'import secrets;print(secrets.token_hex(32))')"
 ```
 
-It signs session cookies and CSRF tokens. EZ-Kea refuses to start on a
+It signs session cookies and CSRF tokens. EZ-KEA refuses to start on a
 non-loopback bind address while this is still the default `dev`, and prints a
 loud warning even on loopback.
 
@@ -22,7 +22,7 @@ the systemd unit — unit files are world-readable.
 
 ### Change the default account immediately
 
-A fresh database seeds `admin` / `changeme`. EZ-Kea forces both the username
+A fresh database seeds `admin` / `changeme`. EZ-KEA forces both the username
 and password to be changed at first login, but the window between first boot
 and first login is real. Don't start a fresh install on an untrusted network
 and walk away.
@@ -33,14 +33,14 @@ install.
 
 ### Put TLS in front
 
-EZ-Kea serves plain HTTP via waitress. Bind it to loopback and terminate TLS
+EZ-KEA serves plain HTTP via waitress. Bind it to loopback and terminate TLS
 at nginx, Caddy, or equivalent. See
 [Installation](Installation#behind-a-reverse-proxy).
 
 ## Access control
 
 **There is no read-only role.** This is the most important thing to understand
-about EZ-Kea's permission model:
+about EZ-KEA's permission model:
 
 - Every DHCP configuration route requires only a valid login. Any authenticated
   user can create and delete subnets, shared networks, reservations, and
@@ -60,7 +60,7 @@ the dashboard. A user's `totp_enabled` flag stays false until a real code is
 verified, so a half-finished enrollment can't lock anyone out.
 
 The break-glass account generates one-time recovery codes when it completes
-enrollment. Store them somewhere that isn't the machine running EZ-Kea.
+enrollment. Store them somewhere that isn't the machine running EZ-KEA.
 
 ## File permissions
 

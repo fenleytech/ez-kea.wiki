@@ -1,6 +1,6 @@
 # Configuration Reference
 
-EZ-Kea reads settings from three places. Later entries override earlier ones:
+EZ-KEA reads settings from three places. Later entries override earlier ones:
 
 1. Built-in defaults
 2. `ez-kea-settings.json` (written by **Global Settings** in the UI)
@@ -12,7 +12,7 @@ EZ-Kea reads settings from three places. Later entries override earlier ones:
 | --- | --- | --- |
 | `HOST` | `127.0.0.1` | Bind address. Non-loopback values require a real `SECRET_KEY`. |
 | `PORT` | `8080` | Listen port. |
-| `SECRET_KEY` | `dev` | Signs sessions and CSRF tokens. **Must** be set before binding off-loopback; EZ-Kea refuses to start otherwise. |
+| `SECRET_KEY` | `dev` | Signs sessions and CSRF tokens. **Must** be set before binding off-loopback; EZ-KEA refuses to start otherwise. |
 | `DATABASE_URL` | `sqlite:///./data/ez-kea.db` | Users, 2FA secrets, license key, SMTP settings. |
 | `SETTINGS_FILE` | `./data/ez-kea-settings.json` | Where UI-saved Kea paths persist. |
 | `BACKUP_DIR` | `./data/backups/` | Kea config backups. Written before **every** config change, not just from the Backup button; a write is refused if its backup fails. Pruned to the 100 most recent per config. |
@@ -21,7 +21,7 @@ EZ-Kea reads settings from three places. Later entries override earlier ones:
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `DHCP_CONFIG_FILE` | `./data/kea-dhcp4.conf` | The config file EZ-Kea edits. |
+| `DHCP_CONFIG_FILE` | `./data/kea-dhcp4.conf` | The config file EZ-KEA edits. |
 | `DHCP_LEASES_FILE` | `./data/kea-leases4.csv` | Read for the Leases page. In LIVE mode discovery sets `/var/lib/kea/kea-leases4.csv`. |
 | `DHCP_LOG_FILE` | `./data/kea-dhcp4.log` | Read for the Logs page. In LIVE mode discovery sets `/var/log/kea/kea-dhcp4.log`. |
 | `KEA_DHCP4_CMD` | `kea-dhcp4` | Used for syntax checks (`-t`). |
@@ -46,7 +46,7 @@ EZ-Kea reads settings from three places. Later entries override earlier ones:
 ## Docker filesystem namespace
 
 Only needed when the Kea binary runs inside a container and sees different
-paths than EZ-Kea does. Blank means "same as the host path", which is correct
+paths than EZ-KEA does. Blank means "same as the host path", which is correct
 for bare-metal installs.
 
 | Variable | Default |
@@ -85,7 +85,7 @@ environment value keeps being used on restart — pick one mechanism per setting
 
 The Logs page doesn't necessarily read `DHCP_LOG_FILE`. On non-Docker installs
 it reads the path out of the `loggers[].output_options[].output` value in your
-Kea config, so that hand-edits made outside EZ-Kea are respected. When an
+Kea config, so that hand-edits made outside EZ-KEA are respected. When an
 in-container log path is configured, it trusts `DHCP_LOG_FILE` instead, because
 the value written into Kea's config is a container path the host process can't
 open.

@@ -1,13 +1,13 @@
 # Licensing
 
-EZ-Kea is source-available under
+EZ-KEA is source-available under
 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0):
 free for noncommercial use, with commercial use requiring a paid license. This
 page describes exactly what that means so there are no surprises after you've
 deployed it.
 
 The short version: **every feature is free and unlimited for noncommercial
-use, and licensing never blocks anything.** If EZ-Kea runs DHCP for a
+use, and licensing never blocks anything.** If EZ-KEA runs DHCP for a
 business, you need a commercial license.
 
 ## Free for noncommercial use
@@ -31,7 +31,7 @@ the authoritative terms; this page is orientation, not a substitute for it.
 
 ## When you need a commercial license
 
-If EZ-Kea manages DHCP in or for a business, or you're paid to operate it for
+If EZ-KEA manages DHCP in or for a business, or you're paid to operate it for
 someone else, that's commercial use and it needs a license. Company size
 doesn't matter — a solo consultant and a large enterprise are both commercial.
 
@@ -46,7 +46,7 @@ have the conversation than to guess.
 | **Commercial, single deployment** | **$500 USD / year.** Everything included. |
 | **Multiple deployments** | Volume licensing — [contact us](mailto:sales@ezkea.com) for a quote. |
 
-A **single deployment** is one production EZ-Kea installation, in one
+A **single deployment** is one production EZ-KEA installation, in one
 environment, operated by one organization. If you run more than one — ISPs,
 MSPs, enterprises, and multi-site operators usually do — that's volume
 licensing, priced on how many production deployments you run rather than off a
@@ -68,10 +68,10 @@ If you need an invoice or a purchase order instead, email
 
 ## Nothing is ever blocked
 
-This is worth stating plainly, because EZ-Kea's earlier licensing model worked
+This is worth stating plainly, because EZ-KEA's earlier licensing model worked
 differently and older write-ups may still describe it.
 
-EZ-Kea **never blocks, degrades, expires, or gates anything** based on
+EZ-KEA **never blocks, degrades, expires, or gates anything** based on
 licensing. There is no grace period, no write lock, and no lease limit. An
 unlicensed installation is fully functional indefinitely — including one that
 ought to be paying.
@@ -89,7 +89,7 @@ What you do see when no commercial license is installed:
   heuristic for "this install is probably not somebody's homelab". Nothing is
   gated on that number; it only decides how loudly licensing gets mentioned.
 
-Both are reminders. Neither changes what EZ-Kea will do for you.
+Both are reminders. Neither changes what EZ-KEA will do for you.
 
 ## License keys
 
@@ -101,7 +101,7 @@ like:
 EZK1.<base64url-payload>.<base64url-signature>
 ```
 
-They're RSA-2048 signed, so they validate offline — EZ-Kea never phones home,
+They're RSA-2048 signed, so they validate offline — EZ-KEA never phones home,
 and there's no license server to be unavailable when you need it.
 
 ## Entering a key
@@ -121,7 +121,7 @@ The source is published under PolyForm Noncommercial 1.0.0 — see
 read it, modify it, and redistribute it for any noncommercial purpose, and you
 must pass the license terms along with any copy you distribute.
 
-Note that this is **not** an OSI-approved open-source license, and EZ-Kea
+Note that this is **not** an OSI-approved open-source license, and EZ-KEA
 shouldn't be described as open source. It's source-available: you get the code
 and the right to use and change it, with commercial use reserved.
 

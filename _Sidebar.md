@@ -1,4 +1,4 @@
-### EZ-Kea
+### EZ-KEA
 
 - [Home](Home)
 
