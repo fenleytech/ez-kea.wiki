@@ -81,10 +81,10 @@ it cannot read the file, and nothing is modified.
 ## Reloading Kea 3.x
 
 Kea 3.2 **ships no `keactrl`**, so EZ-KEA's default `keactrl reload` strategy
-cannot work on it. Under **Settings → Reload Strategy**, choose **Control socket
-(config-reload)** — or set `KEA_RELOAD_STRATEGY=control-socket`. It talks to the
-daemon's own UNIX socket, needs no external binary, and is the only strategy
-that reports whether the reload actually succeeded.
+cannot work on it. Under **Global Settings → Reload Strategy**, choose **Control
+socket (config-reload)** — or set `KEA_RELOAD_STRATEGY=control-socket`. It talks
+to the daemon's own UNIX socket, needs no external binary, and is the only
+strategy that reports whether the reload actually succeeded.
 
 This requires the daemon to have a `control-socket` (2.x) or `control-sockets`
 (3.0+) block. ISC's shipped config already does, using a bare relative name that
